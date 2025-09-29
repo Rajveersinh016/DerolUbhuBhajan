@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UBHU Bhajan Mandal T-Shirt Order Form</title>
+    <link rel="icon" href="assets/favicon.ico" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Splash Screen -->
+    <div id="splash" class="min-h-screen bg-gradient flex-center overflow-hidden animate-fade-in">
+      <div class="text-center">
+        <div class="mb-8 animate-zoom-in">
+          <img
+            src="assets/WhatsApp Image 2025-09-11 at 21.07.11_da510725.jpg"
+            alt="UBHU BHAJAN MANDAL Logo"
+            class="logo-large"
+          />
+        </div>
+        <div class="animate-slide-up">
+          <h1 class="title">UBHU BHAJAN MANDAL DEROL</h1>
+          <p class="subtitle"></p>
+        </div>
+        <div class="mt-12 animate-bounce">
+          <div class="dot-ping"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Form Screen -->
+    <div id="main" class="hidden min-h-screen bg-gradient py-8 px-4 animate-fade-in">
+      <div class="container">
+        <div class="text-center mb-8 animate-slide-down">
+          <img
+            src="assets/WhatsApp Image 2025-09-11 at 21.07.11_da510725.jpg"
+            alt="UBHU BHAJAN MANDAL Logo"
+            class="logo-medium"
+          />
+          <h1 class="heading">UBHU BHAJAN MANDAL</h1>
+          <p class="lead">T-Shirt Collection Form</p>
+        </div>
+
+        <div class="card animate-slide-up">
+          <form id="orderForm" class="space-y-6">
+            <div class="animate-fade-in-delay-1">
+              <label for="fullName" class="label">Full Name *</label>
+              <input type="text" id="fullName" class="input" placeholder="Enter your full name" />
+              <p id="error-fullName" class="error hidden"></p>
+            </div>
+
+            <div class="animate-fade-in-delay-2">
+              <label for="phoneNumber" class="label">Phone Number *</label>
+              <input type="tel" id="phoneNumber" class="input" placeholder="Enter your phone number" />
+              <p id="error-phoneNumber" class="error hidden"></p>
+            </div>
+
+            <div class="grid-2 animate-fade-in-delay-3">
+              <div>
+                <label for="tshirtSize" class="label">T-shirt Size *</label>
+                <select id="tshirtSize" class="input">
+                  <option value="">Select size</option>
+                  <option value="S">Small (S)</option>
+                  <option value="M">Medium (M)</option>
+                  <option value="L">Large (L)</option>
+                  <option value="XL">Extra Large (XL)</option>
+                  <option value="XXL">Double XL (XXL)</option>
+                </select>
+                <p id="error-tshirtSize" class="error hidden"></p>
+              </div>
+            
+            </div>
+
+ 
+
+            <div class="animate-fade-in-delay-5">
+              <label for="customText" class="label">Custom Name/Text on T-shirt <span class="muted">(Optional)</span></label>
+              <input type="text" id="customText" class="input" placeholder="Enter custom text (if any)" maxlength="50" />
+              <p class="hint">Maximum 50 characters. Leave blank if no custom text required.</p>
+            </div>
+
+            <div class="pt-4 animate-fade-in-delay-6">
+              <button id="submitBtn" type="submit" class="btn-primary">
+                <span class="btn-content">Submit T-Shirt Order</span>
+                <span class="spinner hidden"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="text-center mt-8 animate-fade-in-delay-7">
+          <p class="footnote">For any queries, please contact the organizing committee</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thank You Screen -->
+    <div id="thankyou" class="hidden min-h-screen bg-gradient flex-center p-4 animate-fade-in">
+      <div class="card card-md text-center animate-scale-in">
+        <img
+          src="assets/WhatsApp Image 2025-09-11 at 21.07.11_da510725.jpg"
+          alt="UBHU BHAJAN MANDAL Logo"
+          class="logo-small"
+        />
+        <div class="mb-6">
+          <div class="success-badge">
+            <!-- Inline check icon -->
+            <svg class="check" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h1 class="title-md">Order Submitted Successfully!</h1>
+          <p class="text-md">
+            🙏 Thank you for supporting <span class="highlight">UBHU BHAJAN MANDAL</span> – Your T-shirt will be ready soon!
+          </p>
+        </div>
+        <div class="info-box">
+          <p class="text-sm">
+            We will contact you at <span id="contactNumber" class="bold"></span> once your order is ready for collection.
+          </p>
+        </div>
+        <button id="resetBtn" class="btn-secondary">Place Another Order</button>
+      </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <script>
+      // Fill these with your Firebase project settings from the Firebase Console
+      window.firebaseConfig = {
+        apiKey: "AIzaSyCn8P-vFUczRUVRxoj3ELRGYqAdru9L2eI",
+        authDomain: "derol-ubhu-bhajan.firebaseapp.com",
+        projectId: "derol-ubhu-bhajan",
+        storageBucket: "derol-ubhu-bhajan.firebasestorage.app",
+        messagingSenderId: "1078024200411",
+        appId: "1:1078024200411:web:3c08e37863f9c703c2ecfe",
+        measurementId: "G-JTYVSVGJ2E"
+      };
+    </script>
+    <script type="module">
+      import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js';
+      import { getAnalytics } from 'https://www.gstatic.com/firebasejs/12.3.0/firebase-analytics.js';
+      import { getDatabase, ref, push } from 'https://www.gstatic.com/firebasejs/12.3.0/firebase-database.js';
+
+      const app = initializeApp(window.firebaseConfig);
+      try { getAnalytics(app); } catch (e) { /* analytics optional on http */ }
+      const db = getDatabase(app);
+      window._db = db;
+      window._dbPush = (path, data) => push(ref(db, path), data);
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>
+
